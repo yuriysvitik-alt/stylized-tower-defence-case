@@ -1,4 +1,5 @@
 import { ADAPT } from './adapt-data.js';
+import { renderBehance, initBehance } from './behance.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -161,7 +162,7 @@ $$('video[data-auto], #fx video').forEach(watch);
   <div class="ad__panel" id="ad-behance" role="tabpanel" aria-labelledby="tab-behance">
     <div class="ad__grid">
       <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>behance.net/gallery/stylized-tower-defence-3d-asset-pack</span></div>
-        <div class="browser__body" tabindex="0" aria-label="Behance project, scroll to read">${b.images.map((s, i) => `<img loading="lazy" src="${s}" alt="Behance project module ${i + 1}" width="1400">`).join('')}</div></div>
+        <div class="browser__body" tabindex="0" aria-label="Behance project: scroll to read, drag the sliders">${renderBehance(b)}</div></div>
       ${notes(b)}
     </div>
   </div>
@@ -187,6 +188,7 @@ $$('video[data-auto], #fx video').forEach(watch);
     </div>
   </div>`;
 
+  initBehance(host);
   const tabs = $$('.ad__tabs .chip'), panels = $$('.ad__panel');
   tabs.forEach((t) => t.addEventListener('click', () => {
     tabs.forEach((x) => { x.setAttribute('aria-selected', String(x === t)); x.setAttribute('aria-pressed', String(x === t)); });

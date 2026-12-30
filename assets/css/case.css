@@ -357,3 +357,25 @@ h3 { font-weight: 700; font-size: 1.125rem; line-height: 1.25; letter-spacing: -
   #ad-instagram .ad__notes > .ad__copy { grid-column: 2; grid-row: 1 / span 2; }
   #ad-instagram .ad__notes > .ad__dl { grid-column: 2; grid-row: 3; align-self: start; }
 }
+
+/* ---------- Behance project mock: game-style modules, videos and sliders ---------- */
+.bh { container-type: inline-size; background: var(--bh-bg, #86bf3d); }
+.bh__m { position: relative; display: block; overflow: hidden; }
+.bh__m > img, .bh__after img, .bh__video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bh > .bh__m:not(.bh__ba):not(.bh__video) > img { height: auto; }
+.bh__text { padding: 3cqw 11cqw 5cqw; color: #173049; text-align: center; font: 700 clamp(.8125rem, 1.75cqw, 1.625rem)/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.bh__text p { margin: 0 0 .9em; color: inherit; } .bh__text p:last-child { margin-bottom: 0; }
+.bh__video { background: #173049; }
+.bh__play { position: absolute; right: 1.6cqw; bottom: 1.6cqw; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(12, 28, 44, .72); display: grid; place-items: center; cursor: pointer; }
+.bh__play svg { width: 14px; height: 14px; fill: #fff; }
+.bh__ba { cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.bh__ba img { pointer-events: none; -webkit-user-drag: none; }
+.bh__after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--p)); }
+.bh__line { position: absolute; top: 0; bottom: 0; left: var(--p); width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 0 1.5px #173049; pointer-events: none; }
+.bh__line i { position: absolute; top: 50%; left: 50%; width: clamp(34px, 4.4cqw, 60px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #f8c146; border: 3px solid #173049; box-shadow: 0 4px 0 #173049; display: grid; place-items: center; }
+.bh__line svg { width: 52%; height: 52%; fill: none; stroke: #173049; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.bh__tag { position: absolute; top: 7.5cqw; padding: .35em .9em; border-radius: 999px; background: #173049; color: #fff4d6; font: 800 clamp(.625rem, 1.35cqw, 1.125rem)/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif; pointer-events: none; }
+.bh__tag--l { left: 6.6cqw; } .bh__tag--r { right: 6.6cqw; background: #f8c146; color: #173049; }
+.bh__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.bh__ba:has(.bh__range:focus-visible) .bh__line i { outline: 3px solid #fff; outline-offset: 3px; }
+.bh__play:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }

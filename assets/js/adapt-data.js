@@ -4,19 +4,39 @@ const seq = (dir, pre, n) => Array.from({ length: n }, (_, i) => `${A}${dir}/${p
 
 export const ADAPT = {
   behance: {
-    title: 'Behance: the long read',
-    why: 'Behance visitors scroll one tall project, so the case becomes eleven stacked modules in the same order as this page: what it is, what is inside, proof of quality, Free against Full, call to action. Every interaction gets a static twin. The slider turns into split renders and the tier switch into a full upgrade matrix.',
+    title: 'Behance: the presentation',
+    why: 'RetroStyle Games builds its own Behance projects as a show in the style of the game: tall key art with the title lettered like a game logo, a short intro, looping videos and wireframe sliders you can drag. This adaptation follows that recipe and swaps the site\'s dark UI for the world of the pack: sky, grass, wooden signs and gold lettering. The videos and sliders work right here. On Behance they are video modules and JuxtaposeJS embeds, the same tool the studio uses.',
     spec: [
-      ['Modules', '11 images, 1400 px wide'],
-      ['Retina files', '2800 px wide, Behance maximum'],
+      ['Modules', '9 images, 3 videos, 3 sliders'],
+      ['Images', '1400 px wide, 2800 px retina files'],
+      ['Videos', 'MP4, 1920 px wide, looped'],
+      ['Sliders', 'Wireframe and material pairs for JuxtaposeJS'],
       ['Cover', '808 × 632 px'],
-      ['Creative fields', 'Game Design, 3D Art'],
+      ['Background', '#86BF3D, no spacing between modules'],
     ],
     copyLabel: 'Project title, description and tags',
-    copy: `<p><b>Stylized Tower Defence: 3D Asset Pack for Unity and Unreal Engine</b></p>
+    copy: `<p><b>Stylized Tower Defence | 3D Asset Pack</b></p>
 <p>Everything a tower defence level needs in one stylized kit: 6 tower families with 3 upgrade tiers, 3 rigged enemies with 15 animations, a Royal Fortress that grows and a modular island to build routes on. 268 unique meshes, 175 PBR textures, 12 Niagara VFX. A free kit with 71 meshes lets you test it in your project first.</p>
-<p class="tags">tower defence, game assets, 3D asset pack, stylized, low poly, PBR, Unity, Unreal Engine, game art, environment art</p>`,
-    images: seq('behance', 'be-', 11),
+<p class="tags">tower defence, game assets, 3D asset pack, stylized, low poly, PBR, Unity, Unreal Engine, game ready, environment art</p>`,
+    bg: '#86bf3d',
+    modules: [
+      { t: 'img', src: `${A}behance/be-01.jpg`, h: 1680, alt: 'Stylized Tower Defence, 3D asset pack: title over the fortress island' },
+      { t: 'text', html: `<p>Building a tower defence game and tired of grey-box towers? Stylized Tower Defence is our complete 3D kit for the genre: six tower families that upgrade twice, three rigged enemies, a fortress that grows with the player and a modular island to route your waves across.</p><p>It is game-ready for Unity 6, Unreal Engine 5.8 and any FBX pipeline. Start with the free kit, then get the full pack when your prototype is fun.</p>` },
+      { t: 'img', src: `${A}behance/be-02.jpg`, h: 720, alt: 'What is inside: 268 meshes, 18 towers, 3 enemies, 15 animations, 175 textures, 12 VFX' },
+      { t: 'video', src: 'assets/video/trailer.mp4', poster: 'assets/video/trailer-poster.jpg', w: 1920, h: 1080, alt: 'Gameplay trailer' },
+      { t: 'img', src: `${A}behance/be-03.jpg`, h: 1130, alt: 'Six tower families: Ballista, Cannon, Flame, Frost, Lightning, Totem' },
+      { t: 'slider', before: `${A}behance/bj-towers-w.jpg`, after: `${A}behance/bj-towers-m.jpg`, h: 560, alt: 'Six towers' },
+      { t: 'img', src: `${A}behance/be-04.jpg`, h: 1270, alt: 'Every tower in three upgrade tiers' },
+      { t: 'video', src: `${A}behance/video-effects.mp4`, poster: `${A}behance/video-effects.jpg`, w: 1920, h: 1080, alt: 'Attack effects of the six towers' },
+      { t: 'img', src: `${A}behance/be-05.jpg`, h: 1050, alt: 'Three enemies: Runner, Crusher and Slime' },
+      { t: 'video', src: `${A}behance/video-enemies.mp4`, poster: `${A}behance/video-enemies.jpg`, w: 1920, h: 760, alt: 'Enemy animations' },
+      { t: 'slider', before: `${A}behance/bj-enemies-w.jpg`, after: `${A}behance/bj-enemies-m.jpg`, h: 800, alt: 'Three enemies' },
+      { t: 'img', src: `${A}behance/be-06.jpg`, h: 1010, alt: 'Royal Fortress in three tiers and the Spawner Cave' },
+      { t: 'slider', before: `${A}behance/bj-fortress-w.jpg`, after: `${A}behance/bj-fortress-m.jpg`, h: 800, alt: 'Fortress tiers and Spawner Cave' },
+      { t: 'img', src: `${A}behance/be-07.jpg`, h: 1640, alt: 'Modular island kit: tiles, cliffs, rivers, bridges and foliage' },
+      { t: 'img', src: `${A}behance/be-08.jpg`, h: 1330, alt: 'Free kit against the full pack' },
+      { t: 'img', src: `${A}behance/be-09.jpg`, h: 900, alt: 'Get the full pack or download the free kit' },
+    ],
     downloads: [
       { href: `${A}view.html?p=behance`, label: 'Open the full project' },
       { href: `${A}behance-upload-kit.zip`, label: 'Upload kit (.zip)' },

@@ -9,7 +9,7 @@
   .v__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 8px 0 24px; }
   .v__top h1 { font-size: 1.25rem; font-weight: 700; margin: 0; }
   .v__nav { display: flex; gap: 8px; flex-wrap: wrap; }
-  .v img, .v video { display: block; width: 100%; height: auto; }
+  .v figure img, .v figure video { display: block; width: 100%; height: auto; }
   .v--behance .v__list { display: grid; gap: 0; }
   .v--artstation .v__list { display: grid; gap: 16px; }
   .v--instagram .v__list { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); align-items: start; }
@@ -19,6 +19,7 @@
 <body><main class="v" id="v"></main>
 <script type="module">
 import { ADAPT } from '../assets/js/adapt-data.js';
+import { renderBehance, initBehance } from '../assets/js/behance.js';
 const q = new URLSearchParams(location.search).get('p');
 const key = ADAPT[q] ? q : 'behance', p = ADAPT[key], fix = (s) => '../' + s;
 const fig = (src, cap, alt) => `<figure><img src="${fix(src)}" alt="${alt}">${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
@@ -28,8 +29,8 @@ if (key === 'instagram') {
     + p.carousel.map((s, i) => fig(s, `Carousel slide ${i + 1} of ${p.carousel.length}`, `Carousel slide ${i + 1}`)).join('')
     + `<figure><video controls muted loop playsinline poster="${fix(p.reelPoster)}" src="${fix(p.reel)}"></video><figcaption>Reel, 1080 × 1920, 20 s</figcaption></figure>`;
 } else {
-  list = p.images.map((s, i) => fig(s, '', `${key} image ${i + 1}`)).join('');
-  if (key === 'behance') list = fig('adaptations/behance/be-cover.jpg', 'Project cover, 808 × 632', 'Behance cover').replace('<figure>', '<figure style="max-width:404px;margin-bottom:32px">') + list;
+  list = key === 'behance' ? '' : p.images.map((s, i) => fig(s, '', `${key} image ${i + 1}`)).join('');
+  if (key === 'behance') list = fig('adaptations/behance/be-cover.jpg', 'Project cover, 808 × 632', 'Behance cover').replace('<figure>', '<figure style="max-width:404px;margin-bottom:32px">') + renderBehance(p, '../');
   if (key === 'artstation') list += fig('adaptations/artstation/as-thumb.jpg', 'Thumbnail, 1000 × 1000', 'ArtStation thumbnail').replace('<figure>', '<figure style="max-width:320px">');
 }
 document.title = `Stylized Tower Defence: ${key} adaptation`;
@@ -38,4 +39,5 @@ document.getElementById('v').innerHTML = `
   <div class="v__top"><h1>${p.title}</h1>
     <nav class="v__nav">${['behance', 'artstation', 'instagram'].map((k) => `<a class="btn btn--free btn--sm" ${k === key ? 'aria-current="page"' : ''} href="?p=${k}">${k[0].toUpperCase() + k.slice(1)}</a>`).join('')}<a class="btn btn--buy btn--sm" href="../index.html#adaptations">Back to the case</a></nav></div>
   <div class="v__list">${list}</div>`;
+if (key === 'behance') initBehance(document.getElementById('v'));
 </script></body></html>
