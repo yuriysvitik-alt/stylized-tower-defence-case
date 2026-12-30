@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stylized Tower Defence: platform adaptation</title>
+<link rel="stylesheet" href="../assets/css/case.css">
+<style>
+  body { background: #101010; }
+  .v { max-width: 1400px; margin: 0 auto; padding: 24px 16px 80px; }
+  .v__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 8px 0 24px; }
+  .v__top h1 { font-size: 1.25rem; font-weight: 700; margin: 0; }
+  .v__nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  .v img, .v video { display: block; width: 100%; height: auto; }
+  .v--behance .v__list { display: grid; gap: 0; }
+  .v--artstation .v__list { display: grid; gap: 16px; }
+  .v--instagram .v__list { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); align-items: start; }
+  .v__list figure { margin: 0; }
+  .v__list figcaption { font-size: .8125rem; color: var(--muted, #b6b6bb); padding: 8px 2px 0; }
+</style></head>
+<body><main class="v" id="v"></main>
+<script type="module">
+import { ADAPT } from '../assets/js/adapt-data.js';
+const q = new URLSearchParams(location.search).get('p');
+const key = ADAPT[q] ? q : 'behance', p = ADAPT[key], fix = (s) => '../' + s;
+const fig = (src, cap, alt) => `<figure><img src="${fix(src)}" alt="${alt}">${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
+let list = '';
+if (key === 'instagram') {
+  list = fig(p.post, 'Static post, 1080 × 1350', 'Instagram static post')
+    + p.carousel.map((s, i) => fig(s, `Carousel slide ${i + 1} of ${p.carousel.length}`, `Carousel slide ${i + 1}`)).join('')
+    + `<figure><video controls muted loop playsinline poster="${fix(p.reelPoster)}" src="${fix(p.reel)}"></video><figcaption>Reel, 1080 × 1920, 20 s</figcaption></figure>`;
+} else {
+  list = p.images.map((s, i) => fig(s, '', `${key} image ${i + 1}`)).join('');
+  if (key === 'behance') list = fig('adaptations/behance/be-cover.jpg', 'Project cover, 808 × 632', 'Behance cover').replace('<figure>', '<figure style="max-width:404px;margin-bottom:32px">') + list;
+  if (key === 'artstation') list += fig('adaptations/artstation/as-thumb.jpg', 'Thumbnail, 1000 × 1000', 'ArtStation thumbnail').replace('<figure>', '<figure style="max-width:320px">');
+}
+document.title = `Stylized Tower Defence: ${key} adaptation`;
+document.getElementById('v').className = 'v v--' + key;
+document.getElementById('v').innerHTML = `
+  <div class="v__top"><h1>${p.title}</h1>
+    <nav class="v__nav">${['behance', 'artstation', 'instagram'].map((k) => `<a class="btn btn--free btn--sm" ${k === key ? 'aria-current="page"' : ''} href="?p=${k}">${k[0].toUpperCase() + k.slice(1)}</a>`).join('')}<a class="btn btn--buy btn--sm" href="../index.html#adaptations">Back to the case</a></nav></div>
+  <div class="v__list">${list}</div>`;
+</script></body></html>

@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stylized Tower Defence 3D Asset Pack | RetroStyle Games</title>
+<meta name="description" content="268 game-ready meshes for tower defence and strategy games: six tower families with three upgrade tiers, three rigged enemies, a fortress and a modular island. Unity 6, Unreal Engine 5.8 and FBX.">
+<meta property="og:title" content="Stylized Tower Defence 3D Asset Pack">
+<meta property="og:description" content="Six towers, three tiers, three rigged enemies and the island they fight on. Free starter kit and full pack for Unity, Unreal and FBX.">
+<meta property="og:image" content="assets/img/scene/s3-1-1920.webp">
+<meta name="theme-color" content="#191919">
+<link rel="preload" href="assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/case.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/build/three.module.min.js","three/addons/":"./assets/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap top__in">
+    <a class="top__logo" href="https://retrostylegames.com/" aria-label="RetroStyle Games"><img src="assets/img/brand/Logo-RSG-White.svg" alt="RetroStyle Games" width="73" height="40"></a>
+    <nav class="top__nav" aria-label="On this page">
+      <a href="#fits">Fits</a>
+      <a href="#inside">Inside</a>
+      <a href="#editions">Free vs Full</a>
+      <a href="#ingame">In game</a>
+      <a href="#adaptations">Adaptations</a>
+    </nav>
+    <a class="btn btn--buy btn--sm" href="#get">Get the pack</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO: what it is, for which games, what to do next -->
+<section class="hero" aria-labelledby="h1">
+  <div class="hero__media">
+    <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-poster.jpg" aria-label="Gameplay footage: a stone golem crosses a bridge under fire from ballista and frost towers">
+      <source src="assets/video/hero-m.mp4" type="video/mp4" media="(max-width: 720px)">
+      <source src="assets/video/hero.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="wrap hero__in">
+    <ul class="hero__kicker rise" style="--i:0">
+      <li class="tag">Tower defence</li>
+      <li class="tag">Stylized PBR</li>
+      <li class="tag">Unity 6, Unreal 5.8, FBX</li>
+    </ul>
+    <h1 id="h1" class="rise" style="--i:1">Stylized Tower Defence</h1>
+    <p class="lede rise" style="--i:2">A 3D asset pack with everything a tower defence level needs: six tower families with three upgrade tiers, three rigged enemies, a fortress that grows and the modular island they fight on.</p>
+    <div class="hero__cta rise" style="--i:3">
+      <a class="btn btn--buy" href="#get">Get the full pack</a>
+      <a class="btn btn--free" href="#editions">Download the free kit</a>
+    </div>
+    <dl class="hero__facts rise" style="--i:4">
+      <div><dt>Unique meshes</dt><dd class="num">268</dd></div>
+      <div><dt>Towers</dt><dd class="num">18</dd></div>
+      <div><dt>Rigged enemies</dt><dd class="num">3</dd></div>
+      <div><dt>Animations</dt><dd class="num">15</dd></div>
+    </dl>
+  </div>
+  <button class="hero__pause" id="heroPause" type="button" aria-label="Pause background video" aria-pressed="false">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>
+  </button>
+</section>
+
+<!-- 1. Which games is it for? -->
+<section class="sec" id="fits" aria-labelledby="fits-h">
+  <div class="wrap split">
+    <div>
+      <div class="sec__head">
+        <p class="sec__q">Which games is it for?</p>
+        <h2 id="fits-h">Built for tower defence, read from a top-down camera</h2>
+        <p class="body">Every model is shaped to be recognised at gameplay distance. Towers differ by silhouette and colour, enemies by size and gait, and each upgrade tier changes the outline so players see progress without reading a number.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Genre</dt><dd>Tower defence, strategy, base defence</dd></div>
+        <div><dt>Art style</dt><dd>Stylized 3D with PBR materials and 2K atlases</dd></div>
+        <div><dt>Polycount</dt><dd>2 to 5,952 triangles per asset</dd></div>
+        <div><dt>Engines</dt><dd>Unity 6000.4, Unreal Engine 5.8, universal FBX</dd></div>
+      </dl>
+    </div>
+    <div class="island" id="island">
+      <div class="island__view frame">
+        <img class="is-on" src="assets/img/scene/s1-1-1920.webp" srcset="assets/img/scene/s1-1-960.webp 960w, assets/img/scene/s1-1-1920.webp 1920w" sizes="(min-width: 960px) 58vw, 100vw" alt="Island level guarded by a wooden tier-one fortress" width="1920" height="1080">
+        <img loading="lazy" src="assets/img/scene/s2-1-1920.webp" srcset="assets/img/scene/s2-1-960.webp 960w, assets/img/scene/s2-1-1920.webp 1920w" sizes="(min-width: 960px) 58vw, 100vw" alt="The same kit rebuilt as a river level with a stone tier-two fortress" width="1920" height="1080">
+        <img loading="lazy" src="assets/img/scene/s3-1-1920.webp" srcset="assets/img/scene/s3-1-960.webp 960w, assets/img/scene/s3-1-1920.webp 1920w" sizes="(min-width: 960px) 58vw, 100vw" alt="A third layout with cliffs and the spired tier-three royal fortress" width="1920" height="1080">
+      </div>
+      <div class="island__bar">
+        <div class="tiers" role="group" aria-label="Demo level">
+          <button type="button" aria-pressed="true" data-i="0"><span class="pips" data-n="1"><i></i><i></i><i></i></span>Level 1</button>
+          <button type="button" aria-pressed="false" data-i="1"><span class="pips" data-n="2"><i></i><i></i><i></i></span>Level 2</button>
+          <button type="button" aria-pressed="false" data-i="2"><span class="pips" data-n="3"><i></i><i></i><i></i></span>Level 3</button>
+        </div>
+        <p class="island__cap" id="islandCap">Three demo islands, one modular kit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. What is in the pack? -->
+<section class="sec" id="inside" aria-labelledby="inside-h">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__q">What is in the pack?</p>
+      <h2 id="inside-h">Six tower families, each with three upgrade tiers</h2>
+    </div>
+
+    <div class="towers__bar">
+      <div class="tiers" role="group" aria-label="Upgrade tier" id="tierCtl">
+        <button type="button" aria-pressed="false" data-t="1"><span class="pips" data-n="1"><i></i><i></i><i></i></span>Tier 1</button>
+        <button type="button" aria-pressed="false" data-t="2"><span class="pips" data-n="2"><i></i><i></i><i></i></span>Tier 2</button>
+        <button type="button" aria-pressed="true" data-t="3"><span class="pips" data-n="3"><i></i><i></i><i></i></span>Tier 3</button>
+      </div>
+      <p>Body, weapon and banner are separate meshes, so you can mix them into towers of your own.</p>
+    </div>
+    <div class="towers" id="towers"></div>
+
+    <div class="sub">
+      <div class="sub__head">
+        <h3>An effect for every tower</h3>
+        <p>12 Niagara VFX cover projectiles, impacts, fire, frost, lightning and the totem aura.</p>
+      </div>
+      <div class="fx" id="fx"></div>
+    </div>
+
+    <div class="sub" id="wire">
+      <div class="sub__head">
+        <h3>Clean topology under the paint</h3>
+        <p>Drag the handle to compare the wireframe with the final material on any hero asset.</p>
+      </div>
+      <div class="ba">
+        <div class="stage ba__stage" id="baStage">
+          <img class="ba__wire" id="baWire" alt="" width="900" height="900">
+          <img class="ba__mat" id="baMat" alt="" width="900" height="900">
+          <span class="ba__lab ba__lab--l">Wireframe</span>
+          <span class="ba__lab ba__lab--r">Material</span>
+          <span class="ba__line" aria-hidden="true"></span>
+          <input class="ba__range" id="baRange" type="range" min="0" max="100" value="50" aria-label="Reveal material over wireframe">
+          <span class="ba__knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+        </div>
+        <div class="ba__side">
+          <div class="chips" id="baChips" role="group" aria-label="Asset"></div>
+          <dl class="spec">
+            <div><dt>Triangles</dt><dd class="num" id="baTris">2,750</dd></div>
+            <div><dt id="baExtraK">Rig</dt><dd id="baExtraV">11 bones</dd></div>
+          </dl>
+          <p class="body">Counts are for LOD0. The full pack totals 126,350 triangles in Unreal across all 268 meshes, with 175 PBR textures packed into 44 atlases.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub__head">
+        <h3>Three rigged enemies, fifteen animations</h3>
+        <p>Each enemy ships with five in-place clips, ready for your own movement code.</p>
+      </div>
+      <div class="enemies">
+        <figure class="enemy"><span class="enemy__free badge badge--free">In the free kit</span><video muted loop playsinline preload="none" data-auto src="assets/video/anim-runner.mp4" aria-label="Runner animation cycle"></video><figcaption class="enemy__meta"><b>Runner</b><span class="num">3,000 tris<br>19 bones</span></figcaption></figure>
+        <figure class="enemy"><video muted loop playsinline preload="none" data-auto src="assets/video/anim-crusher.mp4" aria-label="Crusher animation cycle"></video><figcaption class="enemy__meta"><b>Crusher</b><span class="num">2,750 tris<br>11 bones</span></figcaption></figure>
+        <figure class="enemy"><video muted loop playsinline preload="none" data-auto src="assets/video/anim-slime.mp4" aria-label="Slime animation cycle"></video><figcaption class="enemy__meta"><b>Slime</b><span class="num">1,587 tris<br>8 bones</span></figcaption></figure>
+      </div>
+      <ul class="clips" aria-label="Animation clips per enemy"><li>Idle</li><li>Walk / Run</li><li>Attack</li><li>Hit</li><li>Defeat</li></ul>
+    </div>
+
+    <div class="sub" id="live">
+      <div class="live">
+        <div class="live__side">
+          <div class="sub__head" style="margin:0">
+            <h3>Turn the real models around</h3>
+            <p>These are the pack's own FBX files and 2K PBR textures, loaded straight into your browser. Nothing here is a pre-rendered turntable.</p>
+          </div>
+          <div class="live__row"><span>Model</span><div class="chips" id="liveModels" role="group" aria-label="Model"></div></div>
+          <div class="live__row" id="liveClipsRow"><span>Animation</span><div class="chips" id="liveClips" role="group" aria-label="Animation clip"></div></div>
+          <div class="live__row"><span>Shading</span><div class="chips" role="group" aria-label="Shading"><button class="chip" type="button" id="liveMat" aria-pressed="true">Material</button><button class="chip" type="button" id="liveWire" aria-pressed="false">Wireframe</button></div></div>
+        </div>
+        <div class="stage live__stage">
+          <canvas id="liveCanvas" aria-label="Interactive 3D model viewer"></canvas>
+          <span class="live__load" id="liveLoad">Loading model</span>
+          <span class="live__hint">Drag to rotate</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub__head">
+        <h3>A fortress that grows with the player</h3>
+        <p>The Royal Fortress comes in three tiers, from a timber outpost to a spired keep. The Spawner Cave gives enemies a place to come from.</p>
+      </div>
+      <div class="fort">
+        <figure><div class="stage"><img loading="lazy" src="assets/img/single/fortress_l1_material.webp" alt="Royal Fortress tier 1, a timber outpost" width="900" height="900"></div><figcaption><b><span class="pips" data-n="1"><i></i><i></i><i></i></span>Tier 1</b><span class="num">1,684 tris</span></figcaption></figure>
+        <figure><div class="stage"><img loading="lazy" src="assets/img/single/fortress_l2_material.webp" alt="Royal Fortress tier 2, a stone tower with a blue roof" width="900" height="900"></div><figcaption><b><span class="pips" data-n="2"><i></i><i></i><i></i></span>Tier 2</b><span class="num">4,015 tris</span></figcaption></figure>
+        <figure><div class="stage"><img loading="lazy" src="assets/img/single/fortress_l3_material.webp" alt="Royal Fortress tier 3, a spired keep" width="900" height="900"></div><figcaption><b><span class="pips" data-n="3"><i></i><i></i><i></i></span>Tier 3</b><span class="num">5,952 tris</span></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub__head">
+        <h3>The island is a kit, too</h3>
+        <p>Snap tiles, cliffs and water together to lay out your own routes. The three demo levels above are built from these parts.</p>
+      </div>
+      <ul class="kit" id="kit"></ul>
+      <p class="kitlist"><span><b>Ground</b> grass, paths, ramps</span><span><b>Cliffs</b> edges, corners, slopes, walls</span><span><b>Water</b> rivers, bridges, waterfalls</span><span><b>Nature</b> trees, rocks, roots, plants</span></p>
+    </div>
+
+    <div class="sub">
+      <dl class="counts">
+        <div><dd class="num">268</dd><dt>unique meshes</dt></div>
+        <div><dd class="num">175</dd><dt>PBR textures</dt></div>
+        <div><dd class="num">12</dd><dt>Niagara VFX</dt></div>
+        <div><dd class="num">172</dd><dt>Unity prefabs</dt></div>
+        <div><dd class="num">12</dd><dt>demo scenes</dt></div>
+        <div><dd class="num">439</dd><dt>FBX files</dt></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Free vs Full -->
+<section class="sec" id="editions" aria-labelledby="ed-h">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__q">How does Free differ from the full pack?</p>
+      <h2 id="ed-h">Prototype with Free, ship with Full</h2>
+      <p class="body">The free kit is a playable starter: two tower families, one enemy and a demo island. The full pack adds the other four families, two more enemies, the upgraded fortress and the whole modular world.</p>
+    </div>
+    <div class="ed">
+      <article class="ed__card">
+        <div class="ed__shot"><img loading="lazy" src="assets/img/scene/free-top-1920.webp" srcset="assets/img/scene/free-top-960.webp 960w, assets/img/scene/free-top-1920.webp 1920w" sizes="(min-width: 860px) 46vw, 100vw" alt="Free demo island with ballista and cannon towers" width="1920" height="1080"></div>
+        <div class="ed__body">
+          <div class="ed__title"><h3>Free kit</h3><span class="badge badge--free">Free</span></div>
+          <ul class="ed__list">
+            <li><span>Unique meshes</span><span class="num">71</span></li>
+            <li><span>Tower families</span><span>2: Ballista and Cannon</span></li>
+            <li><span>Upgrade tiers</span><span>Tier 1 to 3</span></li>
+            <li><span>Fortress</span><span>Royal Fortress tier 1</span></li>
+            <li><span>Enemies</span><span>1: Runner, 5 animations</span></li>
+            <li><span>World</span><span>Level 1 demo island</span></li>
+            <li><span>Textures</span><span class="num">75 PBR</span></li>
+            <li><span>VFX</span><span class="num">5 Niagara</span></li>
+            <li class="is-same"><span>Engines</span><span>Unity 6000.4, Unreal 5.8, FBX</span></li>
+          </ul>
+          <div class="ed__foot">
+            <a class="btn btn--free" href="https://retrostylegames.com/portfolio/six-tower-isle-stylized-tower-defense-assets/" rel="noopener">Download the free kit</a>
+            <a class="ed__sheet" href="assets/img/kit/free.webp" target="_blank" rel="noopener">See all 71 meshes</a>
+          </div>
+        </div>
+      </article>
+      <article class="ed__card ed__card--full">
+        <div class="ed__shot"><img loading="lazy" src="assets/img/scene/s3-2-1920.webp" srcset="assets/img/scene/s3-2-960.webp 960w, assets/img/scene/s3-2-1920.webp 1920w" sizes="(min-width: 860px) 46vw, 100vw" alt="Full pack island with six tower types and the tier-three fortress" width="1920" height="1080"></div>
+        <div class="ed__body">
+          <div class="ed__title"><h3>Full pack</h3><span class="badge badge--full">Paid</span></div>
+          <ul class="ed__list">
+            <li><span>Unique meshes</span><span class="num">268</span></li>
+            <li><span>Tower families</span><span>6: adds Flame, Frost, Lightning, Totem</span></li>
+            <li><span>Upgrade tiers</span><span>Tier 1 to 3</span></li>
+            <li><span>Fortress</span><span>Tier 1, 2 and 3, plus Spawner Cave</span></li>
+            <li><span>Enemies</span><span>3: adds Crusher and Slime, 15 animations</span></li>
+            <li><span>World</span><span>Modular cliffs, rivers, bridges, waterfalls, foliage</span></li>
+            <li><span>Textures</span><span class="num">175 PBR</span></li>
+            <li><span>VFX</span><span class="num">12 Niagara</span></li>
+            <li class="is-same"><span>Engines</span><span>Unity 6000.4, Unreal 5.8, FBX</span></li>
+          </ul>
+          <div class="ed__foot">
+            <a class="btn btn--buy" href="https://retrostylegames.com/portfolio/six-tower-isle-stylized-tower-defense-assets/" rel="noopener">Get the full pack</a>
+            <a class="ed__sheet" href="assets/img/kit/paid.webp" target="_blank" rel="noopener">See all 268 meshes</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. How does it look in a game? -->
+<section class="sec" id="ingame" aria-labelledby="ig-h">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__q">How does it look in a game?</p>
+      <h2 id="ig-h">Captured in engine, with the demo scenes you get</h2>
+      <p class="body">Towers fire, enemies react and coins drop. All of it is the pack's own meshes, animations and effects running in the included demo scenes.</p>
+    </div>
+    <div class="reel">
+      <video muted loop playsinline preload="none" data-auto poster="assets/video/trailer-poster.jpg" aria-label="48 second gameplay trailer of the pack">
+        <source src="assets/video/trailer-m.mp4" type="video/mp4" media="(max-width: 720px)">
+        <source src="assets/video/trailer.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="shots">
+      <img loading="lazy" src="assets/img/scene/s1-2-960.webp" alt="Level 1 island mid-wave" width="960" height="540">
+      <img loading="lazy" src="assets/img/scene/s2-1-960.webp" alt="Level 2 river island under attack" width="960" height="540">
+      <img loading="lazy" src="assets/img/scene/s3-3-960.webp" alt="Level 3 cliff island with the royal fortress" width="960" height="540">
+      <img loading="lazy" src="assets/img/scene/free-close-960.webp" alt="Close-up of ballista and cannon towers on the free island" width="960" height="540">
+    </div>
+    <div class="engines">
+      <article class="engine"><h3>Unity 6000.4</h3><p>172 prefabs and 12 demo scenes. Works in URP, HDRP and the Built-in pipeline.</p></article>
+      <article class="engine"><h3>Unreal Engine 5.8</h3><p>18 master materials with 113 instances, and 12 Niagara effects wired to the towers.</p></article>
+      <article class="engine"><h3>Universal FBX</h3><p>439 FBX files for Blender, Maya, Godot or a pipeline of your own.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. What next? -->
+<section class="sec get" id="get" aria-labelledby="get-h">
+  <div class="get__bg"><img loading="lazy" src="assets/img/scene/get-1920.webp" alt="" width="1920" height="1080"></div>
+  <div class="wrap">
+    <div class="get__in">
+      <p class="sec__q">What next?</p>
+      <h2 id="get-h">Start building your first wave today</h2>
+      <p class="lede">Download the free kit to test it in your project, or get all 268 meshes and ship the whole game.</p>
+      <div class="get__cta">
+        <a class="btn btn--buy" href="https://retrostylegames.com/portfolio/six-tower-isle-stylized-tower-defense-assets/" rel="noopener">Get the full pack</a>
+        <a class="btn btn--free" href="https://retrostylegames.com/portfolio/six-tower-isle-stylized-tower-defense-assets/" rel="noopener">Download the free kit</a>
+      </div>
+      <p class="get__note">Need towers, enemies or a whole world in your own style? <a href="https://retrostylegames.com/contact/" rel="noopener">Ask RetroStyle Games for a quote</a>.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ADAPTATIONS: the same case repacked for Behance, ArtStation and Instagram -->
+<section class="sec ad" id="adaptations" aria-labelledby="ad-h">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__q">One case, four platforms</p>
+      <h2 id="ad-h">The same case, repacked for Behance, ArtStation and Instagram</h2>
+      <p class="body">Each version keeps the sky stages, the tier pips and the crimson call to action, and changes what the platform's audience came for.</p>
+    </div>
+    <div class="ad__tabs chips" role="tablist" aria-label="Platform">
+      <button class="chip" role="tab" type="button" aria-selected="true" aria-pressed="true" aria-controls="ad-behance" id="tab-behance">Behance</button>
+      <button class="chip" role="tab" type="button" aria-selected="false" aria-pressed="false" aria-controls="ad-artstation" id="tab-artstation">ArtStation</button>
+      <button class="chip" role="tab" type="button" aria-selected="false" aria-pressed="false" aria-controls="ad-instagram" id="tab-instagram">Instagram</button>
+    </div>
+    <div id="adPanels"></div>
+
+    <ul class="pipe" aria-label="How this case was produced">
+      <li><small>Brief</small><b>Read the pack</b><p>Claude Code, an AI coding agent, pulled 304 source files from the contest drive, read the technical spec and audited the live RetroStyle Games site for type, colour and tone.</p></li>
+      <li><small>System</small><b>One design system</b><p>Tokens, the sky stage and the tier pips are written once in CSS and reused by every template, from this page to the Reel. Design skills for the agent set the quality bar.</p></li>
+      <li><small>Render</small><b>Templates to pixels</b><p>Headless Chromium renders the Behance, ArtStation and Instagram layouts at each platform's exact size. FFmpeg cuts the trailer, and the Reel titles are rendered frame by frame from the same CSS.</p></li>
+      <li><small>Check</small><b>Verified, not assumed</b><p>Every number comes from the technical spec. Renders are only cropped and scaled, never repainted by a generative model, so no model is distorted.</p></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <img src="assets/img/brand/Logo-RSG-White.svg" alt="RetroStyle Games" width="51" height="28">
+    <span>Stylized Tower Defence is a 3D asset pack by RetroStyle Games. Case page made for the AI Designer Contest.</span>
+  </div>
+</footer>
+
+<script type="module" src="assets/js/case.js"></script>
+</body>
+</html>
